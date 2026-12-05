@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ui.UtilisateurControleur">
+   <children>
+      <SplitPane dividerPositions="0.29797979797979796, 0.5, 0.5" prefHeight="594.0" prefWidth="1139.0">
+        <items>
+          <AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="573.0" prefWidth="300.0">
+               <children>
+                  <Label layoutX="110.0" layoutY="14.0" text="Utilisateur" textFill="#9f9f9f">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="10.0" layoutY="50.0" text="Nom" />
+                  <Label layoutX="10.0" layoutY="74.0" text="Prenom" />
+                  <TextField fx:id="entreeNomUtilisateur" layoutX="60.0" layoutY="46.0" prefHeight="25.0" prefWidth="224.0" />
+                  <TextField fx:id="entreePrenomUtilisateur" layoutX="60.0" layoutY="70.0" prefHeight="25.0" prefWidth="224.0" />
+                  <TextField fx:id="entreeAdresseUtilisateur" layoutX="60.0" layoutY="94.0" prefHeight="25.0" prefWidth="224.0" />
+                  <TextField fx:id="entreeAgeUtilisateur" layoutX="60.0" layoutY="118.0" prefHeight="25.0" prefWidth="224.0" />
+                  <Label layoutX="9.0" layoutY="98.0" text="Adresse" />
+                  <Label layoutX="10.0" layoutY="123.0" text="Age" />
+                  <Label layoutX="13.0" layoutY="161.0" text="Email" />
+                  <Label layoutX="13.0" layoutY="185.0" text="Mot de passe" />
+                  <TextField fx:id="entreeEmailUtilisateur" layoutX="92.0" layoutY="157.0" prefHeight="25.0" prefWidth="190.0" />
+                  <TextField fx:id="entreeMotDePasseUtilisateur" layoutX="92.0" layoutY="181.0" prefHeight="25.0" prefWidth="190.0" />
+                  <Button layoutX="165.0" layoutY="218.0" mnemonicParsing="false" onAction="#actionBoutonInscription" text="Inscription" />
+                  <Button layoutX="46.0" layoutY="218.0" mnemonicParsing="false" onAction="#actionBoutonConnexion" prefHeight="25.0" prefWidth="84.0" text="Connexion" />
+                  <Button layoutX="46.0" layoutY="247.0" mnemonicParsing="false" onAction="#actionBoutonDeconnexion" text="Déconnexion" />
+                  <ListView fx:id="listeMessages" layoutX="15.0" layoutY="313.0" onMouseClicked="#actionSelectionMessage" prefHeight="133.0" prefWidth="270.0" />
+                  <Label layoutX="13.0" layoutY="288.0" text="Liste des messages :" />
+                  <Button layoutX="16.0" layoutY="448.0" mnemonicParsing="false" onAction="#actionBoutonMessagesNonLus" text="Messages non lus" />
+                  <Button layoutX="128.0" layoutY="448.0" mnemonicParsing="false" onAction="#actionBoutonMessagesDejaLus" text="Message déjà lus" />
+                  <TextArea fx:id="zoneTexteMessage" layoutX="15.0" layoutY="484.0" prefHeight="122.0" prefWidth="270.0" />
+                  <Button layoutX="16.0" layoutY="609.0" mnemonicParsing="false" onAction="#actionBoutonEffacerMessage" text="Effacer zone message" />
+                  <Button layoutX="148.0" layoutY="609.0" mnemonicParsing="false" onAction="#actionBoutonEnvoyerMessage" text="Envoyer message" />
+               </children>
+            </AnchorPane>
+          <AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="696.0" prefWidth="300.0">
+               <children>
+                  <Label layoutX="101.0" layoutY="12.0" text="Equipement" textFill="#9f9f9f">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="17.0" layoutY="42.0" text="La liste affiche :" />
+                  <ListView fx:id="listeEquipements" layoutX="15.0" layoutY="92.0" onMouseClicked="#actionSelectionEquipement" prefHeight="139.0" prefWidth="271.0" />
+                  <Label fx:id="labelListeEquipements" layoutX="17.0" layoutY="62.0" text="..." />
+                  <Label layoutX="16.0" layoutY="241.0" text="Nom" />
+                  <TextField fx:id="entreeNomEquipement" layoutX="87.0" layoutY="236.0" prefHeight="26.0" prefWidth="198.0" />
+                  <Label layoutX="17.0" layoutY="267.0" text="Categorie" />
+                  <Button layoutX="15.0" layoutY="414.0" mnemonicParsing="false" onAction="#actionBoutonAfficherTousEquipements" text="Afficher tous les équipements" />
+                  <Label layoutX="18.0" layoutY="355.0" text="Description" />
+                  <Button layoutX="15.0" layoutY="440.0" mnemonicParsing="false" onAction="#actionBoutonAfficherEquipementNom" prefHeight="26.0" prefWidth="127.0" text="Afficher eq. par nom" wrapText="true" />
+                  <StackPane fx:id="panePhotoEquipement" layoutX="17.0" layoutY="501.0" prefHeight="150.0" prefWidth="270.0">
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                  </StackPane>
+                  <ChoiceBox fx:id="choiceboxCategorieEquipement" layoutX="87.0" layoutY="264.0" prefHeight="25.0" prefWidth="198.0" />
+                  <TextArea fx:id="zoneTexteDescriptionEquipement" editable="false" layoutX="87.0" layoutY="318.0" prefHeight="86.0" prefWidth="200.0" />
+                  <Button layoutX="144.0" layoutY="440.0" mnemonicParsing="false" onAction="#actionBoutonEquipementsCategorie" prefHeight="26.0" prefWidth="150.0" text="Afficher eq. par catégorie" wrapText="true" />
+                  <Label layoutX="17.0" layoutY="295.0" text="Prix horaire" />
+                  <TextField fx:id="entreePrixHoraireEquipement" editable="false" layoutX="87.0" layoutY="291.0" prefHeight="26.0" prefWidth="198.0" />
+                  <Button layoutX="16.0" layoutY="468.0" mnemonicParsing="false" onAction="#actionBoutonAfficherConsommablesUtilisablesEquipement" prefHeight="26.0" prefWidth="278.0" text="Afficher les consommables utilisables pour éq." wrapText="true" />
+               </children>
+            </AnchorPane>
+            <AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="573.0" prefWidth="300.0">
+               <children>
+                  <Label layoutX="98.0" layoutY="11.0" text="Consommable" textFill="#9f9f9f">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="14.0" layoutY="38.0" text="La liste affiche :" />
+                  <ListView fx:id="listeConsommables" layoutX="15.0" layoutY="80.0" onMouseClicked="#actionSelectionConsommable" prefHeight="139.0" prefWidth="271.0" />
+                  <Label fx:id="labelListeConsommables" layoutX="15.0" layoutY="55.0" text="..." />
+                  <Label layoutX="16.0" layoutY="369.0" text="Unité" />
+                  <Button layoutX="15.0" layoutY="449.0" mnemonicParsing="false" onAction="#actionBoutonAfficherTousConsommables" text="Afficher tous les consommables" />
+                  <Label layoutX="15.0" layoutY="395.0" text="Prix unitaire" />
+                  <Label layoutX="19.0" layoutY="229.0" text="Nom" />
+                  <TextField fx:id="entreeNomConsommable" editable="false" layoutX="88.0" layoutY="221.0" prefHeight="26.0" prefWidth="198.0" />
+                  <Label layoutX="16.0" layoutY="255.0" text="Description" />
+                  <TextArea fx:id="zoneTexteDescriptionConsommable" editable="false" layoutX="88.0" layoutY="249.0" prefHeight="86.0" prefWidth="200.0" />
+                  <Label layoutX="17.0" layoutY="340.0" text="Quantité init." />
+                  <TextField fx:id="entreeQuantiteInitialeConsommable" editable="false" layoutX="89.0" layoutY="337.0" prefHeight="26.0" prefWidth="198.0" />
+                  <TextField fx:id="entreeUniteConsommable" editable="false" layoutX="90.0" layoutY="364.0" prefHeight="26.0" prefWidth="198.0" />
+                  <TextField fx:id="entreePrixUnitaireConsommable" editable="false" layoutX="90.0" layoutY="391.0" prefHeight="26.0" prefWidth="198.0" />
+                  <CheckBox fx:id="checkboxSecableConsommable" layoutX="92.0" layoutY="420.0" mnemonicParsing="false" text="Sécable" />
+                  <Label layoutX="15.0" layoutY="526.0" text="Quantité requise ou réservée" />
+                  <TextField fx:id="entreeQuantiteRequiseReserveeConsommable" layoutX="171.0" layoutY="522.0" prefHeight="26.0" prefWidth="115.0" />
+                  <Label layoutX="16.0" layoutY="500.0" text="Pour une tâche et sélection d'un consommable :" />
+               </children>
+               <opaqueInsets>
+                  <Insets top="2.0" />
+               </opaqueInsets>
+            </AnchorPane>
+            <AnchorPane onMouseClicked="#actionSelectionTache" prefHeight="694.0" prefWidth="294.0">
+               <children>
+                  <Label layoutX="112.0" layoutY="11.0" text="Tâche" textFill="#9f9f9f">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Label>
+                  <ListView fx:id="listeTaches" layoutX="13.0" layoutY="82.0" onMouseClicked="#actionSelectionTache" prefHeight="122.0" prefWidth="271.0" />
+                  <DatePicker fx:id="entreeDateTache" layoutX="40.0" layoutY="377.0" prefHeight="26.0" prefWidth="106.0" />
+                  <Button layoutX="15.0" layoutY="52.0" mnemonicParsing="false" onAction="#actionBoutonAfficherMesTaches" prefHeight="26.0" prefWidth="198.0" text="Afficher toutes mes tâches" wrapText="true" />
+                  <Label layoutX="13.0" layoutY="248.0" text="Description" />
+                  <TextArea fx:id="zoneTexteDescriptionTache" layoutX="82.0" layoutY="238.0" prefHeight="77.0" prefWidth="200.0" />
+                  <Label layoutX="13.0" layoutY="380.0" text="Date" />
+                  <Label layoutX="149.0" layoutY="382.0" text="h:m" />
+                  <TextField fx:id="entreHeureTache" layoutX="171.0" layoutY="377.0" prefHeight="26.0" prefWidth="26.0" />
+                  <TextField fx:id="entreeMinuteTache" layoutX="197.0" layoutY="377.0" prefHeight="26.0" prefWidth="26.0" />
+                  <Label layoutX="12.0" layoutY="323.0" text="Durée" />
+                  <TextField fx:id="entreePrixTache" layoutX="49.0" layoutY="348.0" prefHeight="26.0" prefWidth="58.0" />
+                  <Label layoutX="12.0" layoutY="354.0" text="Prix €" />
+                  <Button layoutX="111.0" layoutY="348.0" mnemonicParsing="false" onAction="#actionBoutonCalculerPrixTache" text="Calculer" />
+                  <TextField fx:id="entreeDureeTache" layoutX="49.0" layoutY="320.0" prefHeight="26.0" prefWidth="58.0" />
+                  <Button layoutX="110.0" layoutY="321.0" mnemonicParsing="false" onAction="#actionBoutonCreerNouvelleTache" text="Créer nouvelle tâche" />
+                  <Button layoutX="171.0" layoutY="348.0" mnemonicParsing="false" onAction="#actionBoutonPayerValiderTache" text="Payer &amp; valider" />
+                  <Button layoutX="225.0" layoutY="377.0" mnemonicParsing="false" onAction="#actionBoutonPlanifierTache" prefHeight="26.0" prefWidth="63.0" text="Planifier" />
+                  <Label layoutX="14.0" layoutY="416.0" text="Consommables attendus :" />
+                  <Button layoutX="156.0" layoutY="412.0" mnemonicParsing="false" onAction="#actionBoutonAfficherConsommablesAttendusTache" text="Afficher" />
+                  <Button layoutX="216.0" layoutY="412.0" mnemonicParsing="false" onAction="#actionBoutonAjouterConsommablesAttendusTache" text="Ajouter" />
+                  <Label layoutX="15.0" layoutY="442.0" text="Consommables réservés :" />
+                  <Button layoutX="157.0" layoutY="439.0" mnemonicParsing="false" onAction="#actionBoutonAfficherConsommablesReservesTache" text="Afficher" />
+                  <Button layoutX="216.0" layoutY="439.0" mnemonicParsing="false" onAction="#actionBoutonAjouterConsommablesReservesTache" text="Ajouter" />
+                  <Button layoutX="14.0" layoutY="466.0" mnemonicParsing="false" onAction="#actionBoutonVerifierConsommablesReservesTache" text="Vérfier cons. réservés" />
+                  <Label layoutX="13.0" layoutY="501.0" text="Image" />
+                  <Button layoutX="218.0" layoutY="498.0" mnemonicParsing="false" onAction="#actionBoutonParcouriImageTache" text="Parcourir" />
+                  <TextField layoutX="50.0" layoutY="498.0" onAction="#entreFichierImageTache" prefHeight="26.0" prefWidth="166.0" />
+                  <StackPane fx:id="paneImageTache" layoutX="16.0" layoutY="539.0" prefHeight="150.0" prefWidth="270.0">
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                  </StackPane>
+                  <Button layoutX="143.0" layoutY="466.0" mnemonicParsing="false" onAction="#actionBoutonAfficherConsommablesNonReservesTache" text="Afficher cons. non réservés" />
+                  <Label layoutX="14.0" layoutY="213.0" text="Identifiant" />
+                  <TextField fx:id="entreeIdentifiantTache" layoutX="82.0" layoutY="209.0" prefHeight="26.0" prefWidth="58.0" />
+                  <Button layoutX="143.0" layoutY="209.0" mnemonicParsing="false" onAction="#actionBoutonAfficherTacheIdentifiant" text="Afficher" />
+                  <Button layoutX="202.0" layoutY="209.0" mnemonicParsing="false" onAction="#actionBoutonAnnulerTache" text="Annuler tâche" />
+               </children>
+            </AnchorPane>
+        </items>
+      </SplitPane>
+   </children>
+</VBox>

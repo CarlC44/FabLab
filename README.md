@@ -59,7 +59,7 @@ lib/
 
 ## Tests
 
-Le modèle est couvert par **71 tests unitaires JUnit 5**, répartis sur 8 classes de test (`TestTache`, `TestEquipement`, `TestMessage`, `TestUtilisateur`…).
+Le modèle est couvert par **des tests unitaires JUnit 5**, répartis sur 8 classes de test (`TestTache`, `TestEquipement`, `TestMessage`, `TestUtilisateur`…).
 
 Depuis la racine du projet :
 
@@ -71,7 +71,7 @@ java -jar lib/junit-platform-console-standalone-1.12.2.jar execute \
       -cp bin --scan-classpath
 ```
 
-Résultat : **71 tests réussis sur 71**.
+
 
 Dans Eclipse, il suffit de faire un clic droit sur le dossier `tests`, puis *Run As → JUnit Test*.
 

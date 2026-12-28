@@ -2,6 +2,7 @@ package fablab;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  * Représente un message échangé entre les utilisateurs et le gestionnaire.
@@ -12,6 +13,12 @@ public class Message implements Serializable {
    * Identifiant de serialisation.
    */
   private static final long serialVersionUID = 1L;
+
+  /**
+   * Format d'affichage de la date d'un message.
+   */
+  private static final DateTimeFormatter FORMAT_DATE =
+      DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
   /**
    * L'expediteur du message.
@@ -104,5 +111,11 @@ public class Message implements Serializable {
    */
   public void marquerCommeLu() {
     lu = true;
+  }
+
+  @Override
+  public String toString() {
+    return date.format(FORMAT_DATE) + " - " + expediteur + " : "
+        + String.valueOf(contenu).replace('\n', ' ');
   }
 }

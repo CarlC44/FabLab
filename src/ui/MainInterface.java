@@ -1,5 +1,9 @@
 package ui;
 
+import fablab.Fablab;
+import fablab.ServiceGestionnaire;
+import fablab.ServiceUtilisateur;
+import io.SauvegardeFablab;
 import java.io.IOException;
 import java.net.URL;
 import java.time.LocalDateTime;
@@ -28,8 +32,33 @@ public class MainInterface extends Application {
   }
 
   /**
+   * Les données de l'application, partagées par les deux fenêtres.
+   */
+  private Fablab fablab;
+
+  /**
+   * Les services du gestionnaire.
+   */
+  private ServiceGestionnaire serviceGestionnaire;
+
+  /**
+   * Les services de l'utilisateur.
+   */
+  private ServiceUtilisateur serviceUtilisateur;
+
+  /**
+   * Le service de sauvegarde et de chargement des données.
+   */
+  private SauvegardeFablab sauvegarde;
+
+  /**
+   * La synchronisation entre les données et le calendrier graphique.
+   */
+  private SynchroCalendrier synchro;
+
+  /**
    * Méthode qui intialise le calendrier avec des informations, pour illustrer
-   * comment l'utiliser.
+   * comment l'utiliser. Elle n'est plus appelée par l'application.
    */
   public void testUtilisationCalendrier() {
 
@@ -61,6 +90,17 @@ public class MainInterface extends Application {
   }
 
   /**
+   * Crée les données de l'application et les services qui les utilisent.
+   */
+  private void initialiserServices() {
+    fablab = new Fablab();
+    serviceGestionnaire = new ServiceGestionnaire(fablab);
+    serviceUtilisateur = new ServiceUtilisateur(fablab);
+    sauvegarde = new SauvegardeFablab(fablab);
+    synchro = new SynchroCalendrier(fablab, calendrier);
+  }
+
+  /**
    * Affiche la fenêtre du calendrier d'utilisation des équipements.
    */
   public void startFenetreCalendrier() throws Exception {
@@ -88,6 +128,9 @@ public class MainInterface extends Application {
       FXMLLoader fxmlLoader = new FXMLLoader(url);
       VBox root = (VBox) fxmlLoader.load();
 
+      GestionnaireControleur controleur = fxmlLoader.getController();
+      controleur.setServices(serviceGestionnaire, sauvegarde, fablab, synchro);
+
       Scene scene = new Scene(root, 1220, 720);
 
       primaryStage.setScene(scene);
@@ -110,6 +153,9 @@ public class MainInterface extends Application {
       FXMLLoader fxmlLoader = new FXMLLoader(url);
       VBox root = (VBox) fxmlLoader.load();
 
+      UtilisateurControleur controleur = fxmlLoader.getController();
+      controleur.setServices(serviceUtilisateur, fablab, synchro);
+
       Scene scene = new Scene(root, 1220, 690);
 
       Stage stage = new Stage();
@@ -126,18 +172,15 @@ public class MainInterface extends Application {
   }
 
   /**
-   * Méthode qui démarrre les 3 fenêtres de l'application. Peut être complété
-   * pour faire le lien entre l'interface et le reste du code de l'application.
+   * Méthode qui démarrre les 3 fenêtres de l'application après avoir créé les
+   * données et les services, puis les avoir donnés aux deux contrôleurs.
    */
   @Override
   public void start(Stage stage) throws Exception {
+    this.initialiserServices();
     this.startFenetreGestionnaire(stage);
     this.startFenetreUtilisateur();
     this.startFenetreCalendrier();
-
-    // Commenter la ligne ci-dessous pour enlever l'appel de la méthode de test
-    // du calendrier qui insère des équipements et des tâches
-    this.testUtilisationCalendrier();
   }
 
   /**

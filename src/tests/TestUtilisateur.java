@@ -75,7 +75,6 @@ class TestUtilisateur {
     assertTrue(!utilisateur.verifierMotDePasse("abcd"));
   }
 
-  /** ajout*/
   /**
    * Vérifie qu'une modification des informations est visible depuis
    * l'utilisateur.
@@ -116,7 +115,7 @@ class TestUtilisateur {
         new InformationPersonnelle("Skywalker", "Luke"));
     assertNotEquals(utilisateur, autre);
   }
-  
+
   /**
    * Vérifie que deux utilisateurs de même email sont égaux.
    */

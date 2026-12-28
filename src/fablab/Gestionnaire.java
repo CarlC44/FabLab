@@ -15,6 +15,11 @@ public class Gestionnaire implements Serializable {
   private static final long serialVersionUID = 1L;
 
   /**
+   * Nom utilisé pour des messages du gestionnaire.
+   */
+  public static final String NOM = "Gestionnaire";
+
+  /**
    * Liste de tous les messages liés au gestionnaire.
    */
   private List<Message> messages;
@@ -42,5 +47,23 @@ public class Gestionnaire implements Serializable {
    */
   public List<Message> getMessages() {
     return messages;
+  }
+
+  /**
+   * Récupère les messages non lus (ancien puis récent).
+   *
+   * @return les messages qui n'avaient pas encore été lus
+   */
+  public List<Message> recupererMessagesNonLus() {
+    return OutilsMessages.recupererNonLus(messages);
+  }
+
+  /**
+   * Récupère les messages déjà lus (ancien puis récent).
+   *
+   * @return les messages déjà lus
+   */
+  public List<Message> recupererMessagesLus() {
+    return OutilsMessages.recupererLus(messages);
   }
 }

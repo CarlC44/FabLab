@@ -169,4 +169,12 @@ class TestEquipement {
 
     assertEquals("image2.png", equipement.getPhoto());
   }
+
+  /**
+   * Vérifie que le texte affiché pour un équipement est son nom.
+   */
+  @Test
+  void testToString() {
+    assertEquals("Prusa MK4", equipement.toString());
+  }
 }

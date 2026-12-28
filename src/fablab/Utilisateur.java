@@ -89,7 +89,6 @@ public class Utilisateur implements Serializable {
     return messages;
   }
 
-
   @Override
   public boolean equals(Object obj) {
 

@@ -7,11 +7,13 @@ import fablab.EtatTache;
 import org.junit.jupiter.api.Test;
 
 /**
- * Tests de l'enumeration EtatTache.
+ * Tests JUnit de la classe {@link fablab.EtatTache
+ * EtatTache}.
  *
  * @author Kanaan Anthony
  * @see fablab.EtatTache
  */
+
 class TestEtatTache {
 
   /**

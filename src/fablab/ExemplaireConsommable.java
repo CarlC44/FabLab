@@ -61,13 +61,18 @@ public class ExemplaireConsommable implements Serializable {
   }
 
   /**
-   * Retire la quantiter utuiliser.
+   * Retire la quantité utuiliser.
    *
    * @param quantite disponible
+   * @return true si la quantité a été retirée
    */
 
-  public void retirerQuantite(int quantite) {
+  public boolean retirerQuantite(int quantite) {
+    if (quantite <= 0 || quantite > quantiteDisponible) {
+      return false;
+    }
     quantiteDisponible -= quantite;
+    return true;
   }
 
   /**

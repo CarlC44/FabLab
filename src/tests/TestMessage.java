@@ -11,7 +11,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * Tests JUnit de la classe {@link fablab.Message}.
+ * Tests JUnit de la classe {@link fablab.Message Message}.
  *
  * @author Carl Chrys
  * @see fablab.Message
@@ -138,5 +138,14 @@ class TestMessage {
 
     assertTrue(message.isLu());
     assertTrue(!autre.isLu());
+  }
+
+  /**
+   * Vérifie que le texte affiché contient l'expéditeur et le contenu.
+   */
+  @Test
+  void testToString() {
+    assertTrue(message.toString().contains("luke@mail.fr"));
+    assertTrue(message.toString().contains("Bonjour"));
   }
 }
